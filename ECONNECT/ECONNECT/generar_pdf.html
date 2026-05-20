@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de PDF - Reglas de Acceso Econnect</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #f8fafc;
+        }
+        
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #22c55e;
+            padding-bottom: 1rem;
+        }
+        
+        .header h1 {
+            color: #22c55e;
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+        
+        .header .subtitle {
+            color: #64748b;
+            font-size: 1.2em;
+            margin: 0.5rem 0;
+        }
+        
+        .logo {
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .logo-icon {
+            background-color: #22c55e;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+        }
+        
+        .section h2 {
+            color: #22c55e;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.5em;
+        }
+        
+        .section h3 {
+            color: #475569;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.2em;
+        }
+        
+        .section p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+        
+        .section ul, .section ol {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+        }
+        
+        .section li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .highlight-box {
+            background-color: #f0fdf4;
+            border: 2px solid #22c55e;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .warning-box {
+            background-color: #fef3c7;
+            border: 2px solid #f59e0b;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .info-box {
+            background-color: #eff6ff;
+            border: 2px solid #3b82f6;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9em;
+        }
+        
+        .table th, .table td {
+            border: 1px solid #e2e8f0;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        .table th {
+            background-color: #22c55e;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9em;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1rem;
+        }
+        
+        .contact-info {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .contact-info h4 {
+            color: #22c55e;
+            margin-top: 0;
+        }
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #22c55e;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        
+        .print-button:hover {
+            background-color: #16a34a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        @media print {
+            .print-button {
+                display: none;
+            }
+            
+            body {
+                background: white;
+                margin: 0;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+            
+            @page {
+                size: A4;
+                margin: 2cm;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button" onclick="generarPDF()">
+        📄 Generar PDF
+    </button>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    🌱
+                </div>
+            </div>
+            <h1>Reglas de Acceso</h1>
+            <div class="subtitle">Plataforma de Sostenibilidad Ambiental</div>
+            <p><strong>Documento Oficial</strong> | Versión 2.0 | Diciembre 2024</p>
+        </div>
+
+        <div class="section">
+            <h2>1. Introducción y Propósito</h2>
+            <p>Econnect es una plataforma educativa diseñada para motivar a estudiantes y comunidades a adoptar hábitos sostenibles mediante desafíos, quizzes y recompensas. Este documento establece las reglas de acceso, términos de uso y políticas que rigen el uso de la plataforma.</p>
+            
+            <div class="highlight-box">
+                <strong>Misión:</strong> Fomentar la conciencia ambiental y promover la acción colectiva, logrando un cambio positivo y medible en el entorno que compartimos.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>2. Requisitos de Acceso</h2>
+            
+            <h3>2.1 Usuarios Regulares</h3>
+            <ul>
+                <li><strong>Registro obligatorio:</strong> Todos los usuarios deben crear una cuenta para acceder a las funcionalidades completas</li>
+                <li><strong>Datos requeridos:</strong> Nombre completo, correo electrónico, matrícula estudiantil, semestre/grupo y materia</li>
+                <li><strong>Edad mínima:</strong> 13 años o autorización parental</li>
+                <li><strong>Navegador compatible:</strong> Navegadores modernos con JavaScript habilitado</li>
+            </ul>
+
+            <h3>2.2 Usuarios Administradores</h3>
+            <div class="warning-box">
+                <strong>Acceso Restringido:</strong> Solo el correo electrónico <code>admin@econnect.com</code> tiene acceso al panel administrador.
+            </div>
+            <ul>
+                <li><strong>Correo exclusivo:</strong> admin@econnect.com</li>
+                <li><strong>Contraseña:</strong> Cualquier contraseña (el sistema verifica solo el correo)</li>
+                <li><strong>Funcionalidades especiales:</strong> Gestión de usuarios, generación de reportes, administración de cupones</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>3. Proceso de Registro e Inicio de Sesión</h2>
+            
+            <h3>3.1 Registro de Usuario</h3>
+            <ol>
+                <li>Acceder a la página principal de Econnect</li>
+                <li>Hacer clic en "Registrarse"</li>
+                <li>Completar el formulario con datos veraces:
+                    <ul>
+                        <li>Nombre completo</li>
+                        <li>Apellido paterno y materno</li>
+                        <li>Correo electrónico válido</li>
+                        <li>Matrícula estudiantil</li>
+                        <li>Semestre y grupo</li>
+                        <li>Materia principal</li>
+                        <li>Contraseña segura (mínimo 6 caracteres)</li>
+                    </ul>
+                </li>
+                <li>Confirmar registro</li>
+                <li>Iniciar sesión automáticamente</li>
+            </ol>
+
+            <h3>3.2 Inicio de Sesión</h3>
+            <ol>
+                <li>Hacer clic en "Iniciar Sesión"</li>
+                <li>Ingresar correo electrónico o matrícula</li>
+                <li>Ingresar contraseña</li>
+                <li>Acceder al dashboard personal</li>
+            </ol>
+
+            <div class="info-box">
+                <strong>Nota:</strong> Los usuarios pueden iniciar sesión usando su correo electrónico o matrícula estudiantil como identificador.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>4. Funcionalidades y Secciones</h2>
+            
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Sección</th>
+                        <th>Descripción</th>
+                        <th>Acceso</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Progreso</strong></td>
+                        <td>Visualización de puntos acumulados, nivel actual y barra de progreso</td>
+                        <td>Usuarios registrados</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Desafíos</strong></td>
+                        <td>Desafíos ambientales con diferentes niveles de dificultad</td>
+                        <td>Usuarios registrados</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Recompensas</strong></td>
+                        <td>Sistema de cupones y canjes por puntos</td>
+                        <td>Usuarios registrados</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Videos Educativos</strong></td>
+                        <td>Contenido multimedia sobre sostenibilidad</td>
+                        <td>Usuarios registrados</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Panel Administrador</strong></td>
+                        <td>Gestión de usuarios, reportes y administración</td>
+                        <td>Solo admin@econnect.com</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>5. Sistema de Puntos y Niveles</h2>
+            
+            <h3>5.1 Acumulación de Puntos</h3>
+            <ul>
+                <li><strong>Desafíos completados:</strong> 25-200 puntos según dificultad</li>
+                <li><strong>Videos educativos:</strong> 10 puntos por video visto</li>
+                <li><strong>Quizzes:</strong> 10-30 puntos extra según rendimiento</li>
+                <li><strong>Actividades especiales:</strong> Puntos adicionales por eventos</li>
+            </ul>
+
+            <h3>5.2 Sistema de Niveles</h3>
+            <ul>
+                <li><strong>Nivel 1:</strong> 0-99 puntos</li>
+                <li><strong>Nivel 2:</strong> 100-199 puntos</li>
+                <li><strong>Nivel 3:</strong> 200-299 puntos</li>
+                <li><strong>Y así sucesivamente...</strong></li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Progresión:</strong> Cada 100 puntos el usuario sube un nivel, con notificación automática y efectos visuales de celebración.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>6. Reglas de Conducta y Uso Aceptable</h2>
+            
+            <h3>6.1 Conducta Esperada</h3>
+            <ul>
+                <li><strong>Respeto mutuo:</strong> Tratar a otros usuarios con cortesía y respeto</li>
+                <li><strong>Veracidad:</strong> Proporcionar información real y actualizada</li>
+                <li><strong>Participación constructiva:</strong> Contribuir positivamente a la comunidad</li>
+                <li><strong>Cumplimiento de desafíos:</strong> Realizar actividades de manera honesta</li>
+            </ul>
+
+            <h3>6.2 Prohibiciones</h3>
+            <ul>
+                <li><strong>Información falsa:</strong> Proporcionar datos incorrectos o falsos</li>
+                <li><strong>Múltiples cuentas:</strong> Crear más de una cuenta por persona</li>
+                <li><strong>Uso no autorizado:</strong> Acceder a cuentas de otros usuarios</li>
+                <li><strong>Spam:</strong> Enviar mensajes no solicitados o comerciales</li>
+                <li><strong>Contenido inapropiado:</strong> Subir material ofensivo o ilegal</li>
+            </ul>
+
+            <div class="warning-box">
+                <strong>Consecuencias:</strong> El incumplimiento de estas reglas puede resultar en la suspensión temporal o permanente de la cuenta.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>7. Privacidad y Protección de Datos</h2>
+            
+            <h3>7.1 Datos Recopilados</h3>
+            <ul>
+                <li><strong>Datos personales:</strong> Nombre, correo electrónico, matrícula</li>
+                <li><strong>Datos académicos:</strong> Semestre, grupo, materia</li>
+                <li><strong>Datos de actividad:</strong> Puntos, desafíos completados, videos vistos</li>
+                <li><strong>Datos técnicos:</strong> Fecha de registro, último acceso</li>
+            </ul>
+
+            <h3>7.2 Almacenamiento y Seguridad</h3>
+            <ul>
+                <li><strong>Almacenamiento local:</strong> Los datos se guardan en el navegador del usuario</li>
+                <li><strong>Sin servidor externo:</strong> No se transmiten datos a servidores externos</li>
+                <li><strong>Responsabilidad del usuario:</strong> El usuario es responsable de mantener sus datos seguros</li>
+                <li><strong>Limpieza de datos:</strong> Los datos se pueden perder al limpiar el navegador</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>Limitación:</strong> Al ser una aplicación basada en navegador, los datos se almacenan localmente y pueden perderse si se limpia el caché o se cambia de dispositivo.
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>8. Funcionalidades Administrativas</h2>
+            
+            <h3>8.1 Acceso Administrador</h3>
+            <div class="warning-box">
+                <strong>Restricción:</strong> Solo el correo admin@econnect.com tiene acceso a las funciones administrativas.
+            </div>
+
+            <h3>8.2 Gestión de Usuarios</h3>
+            <ul>
+                <li><strong>Visualización:</strong> Lista completa de usuarios registrados</li>
+                <li><strong>Edición:</strong> Modificar información de usuarios existentes</li>
+                <li><strong>Eliminación:</strong> Remover usuarios de la plataforma</li>
+                <li><strong>Filtros:</strong> Buscar usuarios por diversos criterios</li>
+            </ul>
+
+            <h3>8.3 Generación de Reportes</h3>
+            <ul>
+                <li><strong>Reporte PDF:</strong> Documento completo con estadísticas y datos de usuarios</li>
+                <li><strong>Reporte Excel (CSV):</strong> Archivo compatible con análisis de datos</li>
+                <li><strong>Reporte JSON:</strong> Formato estructurado para integración</li>
+                <li><strong>Reporte por grupos:</strong> Análisis detallado por semestre y grupo</li>
+            </ul>
+
+            <h3>8.4 Administración de Cupones</h3>
+            <ul>
+                <li><strong>Creación:</strong> Agregar nuevos cupones y recompensas</li>
+                <li><strong>Configuración:</strong> Establecer puntos requeridos y fechas de expiración</li>
+                <li><strong>Monitoreo:</strong> Seguimiento de cupones reclamados</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>9. Solución de Problemas y Soporte</h2>
+            
+            <h3>9.1 Problemas Comunes</h3>
+            
+            <h4>No aparece el panel administrador</h4>
+            <ul>
+                <li>Verificar que el correo sea exactamente admin@econnect.com</li>
+                <li>Cerrar sesión y volver a iniciar</li>
+                <li>Limpiar caché del navegador</li>
+                <li>Verificar que JavaScript esté habilitado</li>
+            </ul>
+
+            <h4>Los reportes no se generan</h4>
+            <ul>
+                <li>Verificar que haya usuarios registrados</li>
+                <li>Comprobar permisos de descarga del navegador</li>
+                <li>Intentar con un navegador diferente</li>
+                <li>Verificar espacio en disco</li>
+            </ul>
+
+            <h4>Datos incorrectos en reportes</h4>
+            <ul>
+                <li>Verificar que los usuarios tengan datos completos</li>
+                <li>Revisar el formato de fecha de registro</li>
+                <li>Comprobar que los puntos estén en formato numérico</li>
+            </ul>
+
+            <h3>9.2 Recuperación de Contraseña</h3>
+            <ol>
+                <li>Hacer clic en "¿Olvidaste tu contraseña?"</li>
+                <li>Ingresar correo electrónico o matrícula</li>
+                <li>Proporcionar nueva contraseña</li>
+                <li>Confirmar nueva contraseña</li>
+                <li>Actualizar credenciales</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h2>10. Limitaciones y Responsabilidades</h2>
+            
+            <h3>10.1 Limitaciones Técnicas</h3>
+            <ul>
+                <li><strong>Almacenamiento local:</strong> Los datos se guardan solo en el navegador</li>
+                <li><strong>Sin persistencia en servidor:</strong> No hay respaldo externo de datos</li>
+                <li><strong>Dependencia del navegador:</strong> Requiere JavaScript habilitado</li>
+                <li><strong>Compatibilidad:</strong> Funciona mejor en navegadores modernos</li>
+            </ul>
+
+            <h3>10.2 Responsabilidades del Usuario</h3>
+            <ul>
+                <li><strong>Datos personales:</strong> Mantener información actualizada y veraz</li>
+                <li><strong>Seguridad de cuenta:</strong> Proteger credenciales de acceso</li>
+                <li><strong>Uso responsable:</strong> Utilizar la plataforma de manera ética</li>
+                <li><strong>Respaldo de datos:</strong> Exportar información importante regularmente</li>
+            </ul>
+
+            <h3>10.3 Responsabilidades de la Plataforma</h3>
+            <ul>
+                <li><strong>Funcionalidad:</strong> Mantener la plataforma operativa</li>
+                <li><strong>Seguridad:</strong> Proteger datos según las capacidades técnicas</li>
+                <li><strong>Soporte:</strong> Proporcionar asistencia técnica básica</li>
+                <li><strong>Mejoras:</strong> Actualizar funcionalidades regularmente</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>11. Actualizaciones y Modificaciones</h2>
+            
+            <h3>11.1 Política de Actualizaciones</h3>
+            <ul>
+                <li><strong>Notificaciones:</strong> Los usuarios serán notificados de cambios importantes</li>
+                <li><strong>Versiones:</strong> Se mantendrá un registro de versiones</li>
+                <li><strong>Compatibilidad:</strong> Se intentará mantener compatibilidad con versiones anteriores</li>
+                <li><strong>Documentación:</strong> Las reglas se actualizarán según sea necesario</li>
+            </ul>
+
+            <h3>11.2 Modificaciones a las Reglas</h3>
+            <ul>
+                <li><strong>Notificación previa:</strong> Se informará con anticipación sobre cambios</li>
+                <li><strong>Período de transición:</strong> Se proporcionará tiempo para adaptarse</li>
+                <li><strong>Consentimiento:</strong> Los usuarios deben aceptar las nuevas reglas</li>
+                <li><strong>Historial:</strong> Se mantendrá un registro de cambios</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>12. Contacto y Soporte</h2>
+            
+            <div class="contact-info">
+                <h4>Información de Contacto</h4>
+                <p><strong>Plataforma:</strong> Econnect - Plataforma de Sostenibilidad Ambiental</p>
+                <p><strong>Versión actual:</strong> 2.0</p>
+                <p><strong>Última actualización:</strong> Diciembre 2024</p>
+                <p><strong>Compatibilidad:</strong> Navegadores modernos con JavaScript habilitado</p>
+            </div>
+
+            <h3>12.1 Canales de Soporte</h3>
+            <ul>
+                <li><strong>Documentación:</strong> Este documento y README_ADMIN.md</li>
+                <li><strong>Funciones de ayuda:</strong> Tooltips y mensajes informativos en la plataforma</li>
+                <li><strong>Diagnóstico:</strong> Funciones de depuración integradas</li>
+            </ul>
+
+            <h3>12.2 Reporte de Problemas</h3>
+            <p>Para reportar problemas técnicos o solicitar nuevas funcionalidades:</p>
+            <ol>
+                <li>Documentar el problema con detalles específicos</li>
+                <li>Incluir información del navegador y sistema operativo</li>
+                <li>Proporcionar pasos para reproducir el problema</li>
+                <li>Contactar al equipo de desarrollo de Econnect</li>
+            </ol>
+        </div>
+
+        <div class="footer">
+            <p><strong>© 2024 Econnect - Plataforma de Sostenibilidad Ambiental</strong></p>
+            <p>Este documento es propiedad de Econnect y está destinado únicamente para uso interno y de usuarios registrados.</p>
+            <p>Para consultas sobre este documento, contactar al equipo de desarrollo.</p>
+        </div>
+    </div>
+
+    <script>
+        function generarPDF() {
+            // Mostrar instrucciones antes de imprimir
+            alert('Para generar el PDF:\n\n1. Se abrirá el diálogo de impresión\n2. Selecciona "Guardar como PDF" en el destino\n3. Ajusta la configuración según necesites\n4. Haz clic en "Guardar"\n\nEl documento está optimizado para formato A4.');
+            
+            // Abrir el diálogo de impresión
+            window.print();
+        }
+        
+        // También permitir generar PDF con Ctrl+P
+        document.addEventListener('keydown', function(event) {
+            if (event.ctrlKey && event.key === 'p') {
+                event.preventDefault();
+                generarPDF();
+            }
+        });
+    </script>
+</body>
+</html> 

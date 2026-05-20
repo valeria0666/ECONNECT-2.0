@@ -1,0 +1,396 @@
+/* Estilos específicos para el panel administrador */
+
+/* Mejoras para el panel de reportes */
+.report-actions {
+    flex-wrap: wrap;
+}
+
+.report-actions .btn {
+    min-width: 140px;
+    justify-content: center;
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+}
+
+/* Estadísticas adicionales */
+.additional-stats {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.additional-stats h4 {
+    color: #1e293b;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.nivel-distribution {
+    margin-top: 2rem;
+}
+
+.nivel-distribution h5 {
+    color: #1e293b;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.nivel-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nivel-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.nivel-label {
+    min-width: 80px;
+    font-weight: 600;
+    color: #374151;
+    font-size: 0.9rem;
+}
+
+.nivel-progress {
+    flex: 1;
+    height: 12px;
+    background-color: #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+}
+
+.nivel-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    border-radius: 6px;
+    transition: width 0.3s ease;
+}
+
+.nivel-count {
+    min-width: 80px;
+    text-align: right;
+    font-weight: 600;
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+/* Responsive para estadísticas adicionales */
+@media (max-width: 768px) {
+    .additional-stats {
+        padding: 1rem;
+    }
+    
+    .nivel-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    
+    .nivel-label {
+        min-width: auto;
+    }
+    
+    .nivel-progress {
+        width: 100%;
+    }
+    
+    .nivel-count {
+        min-width: auto;
+        text-align: left;
+    }
+}
+
+/* Gráficos */
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.chart-section {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.chart-section h4 {
+    margin-bottom: 1.5rem;
+    color: #1f2937;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.chart-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.chart-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0;
+}
+
+.bar-label {
+    min-width: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #1f2937;
+}
+
+.bar-container {
+    flex: 1;
+    height: 20px;
+    background-color: #f1f5f9;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    border-radius: 10px;
+    transition: width 0.8s ease;
+    position: relative;
+}
+
+.bar-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 50%);
+    border-radius: 10px;
+}
+
+.bar-value {
+    min-width: 40px;
+    text-align: right;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+/* Mejoras en controles de tabla */
+.table-controls input:focus,
+.table-controls select:focus {
+    outline: none;
+    border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+}
+
+.table-container {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+/* Responsive para gráficos */
+@media (max-width: 768px) {
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .bar-label {
+        min-width: auto;
+    }
+    
+    .bar-container {
+        width: 100%;
+    }
+    
+    .additional-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .report-actions {
+        flex-direction: column;
+    }
+    
+    .report-actions .btn {
+        width: 100%;
+    }
+}
+
+/* Estilos para la tabla de usuarios */
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-size: 0.85rem;
+}
+
+.report-table th,
+.report-table td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.report-table th {
+    background: #22c55e;
+    color: white;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.report-table tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.report-table tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* Estilos para las barras de progreso */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 2px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 80px;
+}
+
+.progress-text {
+    font-weight: 600;
+    font-size: 0.8rem;
+    min-width: 35px;
+    text-align: right;
+}
+
+/* Estilos para el estado de usuario */
+.user-status {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.user-status.active {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.user-status.inactive {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Estilos para las acciones de usuario */
+.user-actions {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+}
+
+.user-actions button {
+    padding: 4px 6px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: all 0.2s;
+}
+
+.btn-view {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.btn-view:hover {
+    background-color: #2563eb;
+}
+
+.btn-edit {
+    background-color: #f59e0b;
+    color: white;
+}
+
+.btn-edit:hover {
+    background-color: #d97706;
+}
+
+.btn-delete {
+    background-color: #ef4444;
+    color: white;
+}
+
+.btn-delete:hover {
+    background-color: #dc2626;
+}
+
+/* Responsive para la tabla */
+@media (max-width: 768px) {
+    .report-table {
+        font-size: 0.75rem;
+    }
+    
+    .report-table th,
+    .report-table td {
+        padding: 6px 8px;
+    }
+    
+    .progress-container {
+        min-width: 60px;
+    }
+    
+    .progress-text {
+        min-width: 25px;
+        font-size: 0.7rem;
+    }
+    
+    .user-actions {
+        flex-direction: column;
+        gap: 2px;
+    }
+    
+    .user-actions button {
+        padding: 2px 4px;
+        font-size: 0.7rem;
+    }
+} 
